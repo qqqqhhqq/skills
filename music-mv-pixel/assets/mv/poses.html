@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Pose study</title>
+<style>html,body{margin:0;overflow:hidden;background:#172036}</style>
+<script src="kit.js"></script>
+<script src="song.js"></script>
+<script src="pixel/grid.js"></script>
+<script src="pixel/movement.js"></script>
+<script src="pixel/character.js"></script>
+</head>
+<body>
+<script>
+'use strict';
+// Previous cast for studying silhouettes and age continuity. Redesign for a new film.
+const cast = ['cap','me','books','ball','ice','kid'];
+const query = new URLSearchParams(location.search);
+const id = query.get('cast');
+if (id && !cast.includes(id)) throw Error('Unknown role');
+MV.page({W:1920,H:1080,fps:30,duration:SONG.duration,draw(g,t) {
+  const p = PixelGrid('poses');
+  p.motion = beatMotion(t);
+  const {actor} = PixelCast(p);
+  p.R(0,0,640,360,6);
+  if (!id) {
+    const sizes = [1.81, 1.73, 1.78, 1.66, 1.72, 1.47];
+    const actions = ['wave', 'stand', 'book', 'ball', 'stand', 'call'];
+    p.R(0,267,640,93,5);
+    cast.forEach((role,i) => {
+      const x = 58 + i * 105;
+      p.O(x,268,36,5,4);
+      actor(role,x,267-sizes[i]*97,sizes[i],{act:actions[i]});
+    });
+  } else {
+    p.R(0,172,640,5,5);
+    p.R(0,344,640,16,5);
+    const poses = [{}, {side:true}, {back:true}, {act:'wave', look:'laugh'},
+      {act:'run', side:true}, {seat:true, look:'quiet'}, {age:1}, {age:id==='me'?2:1, act:'call', side:true}];
+    poses.forEach((options,i) => {
+      const x = 80 + 160 * (i % 4), y = 53 + (i >= 4 ? 172 : 0);
+      if (options.seat) p.R(x-50, y+48, 100, 70, 4);
+      actor(id,x,y,1.14,options);
+    });
+  }
+  p.present(g);
+}});
+</script>
+</body>
+</html>

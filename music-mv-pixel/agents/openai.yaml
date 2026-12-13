@@ -1,0 +1,4 @@
+interface:
+  display_name: "像素叙事 MV"
+  short_description: "和你一起读歌、定人物与分镜，制作卡拍、有动态歌词和封面页的清晰像素 MV"
+  default_prompt: "用 $music-mv-pixel 和我一起做这首歌的 MV，先聊听感和故事方向，再看一张清晰像素样图。"

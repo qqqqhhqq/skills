@@ -1,0 +1,31 @@
+# Local development
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local MV projects and render outputs
+/music-mv-pixel/temp/
+/music-mv-pixel/review/
+/music-mv-pixel/frames/
+/music-mv-pixel/*.mp3
+/music-mv-pixel/*.wav
+/music-mv-pixel/*.mp4
+/music-mv-pixel/*.lrc
+/music-mv-pixel/*.srt

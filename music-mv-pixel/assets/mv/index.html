@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Pixel MV</title>
+<style>html,body{margin:0;overflow:hidden;background:#172036}canvas{image-rendering:pixelated}</style>
+<script src="kit.js"></script>
+<script src="song.js"></script>
+<script src="lyrics.js"></script>
+<script src="vendor/fusion-12/font.js"></script>
+<script src="pixel/grid.js"></script>
+<script src="pixel/type.js"></script>
+<script src="pixel/scene.js"></script>
+</head>
+<body>
+<script>
+'use strict';
+// Set only after deciding which title and credits appear in the actual film.
+const card = null;
+const accents = {};
+const showLyrics = new URLSearchParams(location.search).get('lyrics') !== '0';
+MV.page({
+  W:1920, H:1080, fps:30, duration:SONG.duration,
+  ready:() => PixelType.prepare(card, accents),
+  draw:(g,t) => PixelScene(g,t,card),
+  overlay:showLyrics ? PixelType.draw : null
+});
+</script>
+</body>
+</html>
