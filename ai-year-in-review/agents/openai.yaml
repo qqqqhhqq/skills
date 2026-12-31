@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 眼中的这一年"
+  short_description: "从对话与故事提炼个人年报，可选四种画风、互动网页与竖屏视频"
+  default_prompt: "使用 $ai-year-in-review，依据我提供的记录提炼个人年度画像，先展示四种画风供我选择，再生成互动网页和无声竖屏视频。"
